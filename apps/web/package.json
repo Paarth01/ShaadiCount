@@ -13,7 +13,7 @@
     "test:smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
-    "next": "^15.5.29",
+    "next": "^16.5.1",
     "postcss": "^8.5.34",
     "qrcode": "^1.5.4",
     "react": "^19.1.0",
