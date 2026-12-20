@@ -6,8 +6,8 @@
   "main": "dist/main.js",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "dev": "ts-node-dev --respawn --transpile-only src/main.ts",
-    "dev:worker": "ts-node-dev --respawn --transpile-only src/worker.ts",
+    "dev": "node --watch -r ts-node/register/transpile-only src/main.ts",
+    "dev:worker": "node --watch -r ts-node/register/transpile-only src/worker.ts",
     "start": "node dist/main.js",
     "start:worker": "node dist/worker.js",
     "db:migrate": "ts-node --transpile-only src/db/migrate-cli.ts",
@@ -51,7 +51,6 @@
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.0",
     "ts-node": "^10.9.2",
-    "ts-node-dev": "^2.0.0",
     "typescript": "~5.9.0",
     "typescript-eslint": "^8.76.0"
   }
