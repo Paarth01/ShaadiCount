@@ -37,8 +37,12 @@
   },
   "overrides": {
     "multer": "^2.5.0",
+    "glob": "^14.0.6",
     "next": {
       "postcss": "^8.5.32"
+    },
+    "test-exclude": {
+      "minimatch": "^11.0.8"
     }
   }
 }
