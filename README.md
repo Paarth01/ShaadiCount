@@ -50,20 +50,22 @@ Everything in containers: `docker compose --profile app up --build`.
 | `npm run check:secrets` | Secret scan |
 | `node scripts/gen-openapi.mjs` | Regenerate `api/openapi.yaml` (a test fails if it drifts from the router) |
 
-## Verified results (build sandbox, Node 22, PostgreSQL 16)
+## Verified results (GitHub Actions CI on `main`, Node 22, PostgreSQL 16)
+
+From CI run [50659191898](../../actions/runs/50659191898) on `57b94fe`: 202 tests passed.
 
 | Check | Result |
 |---|---|
-| API unit tests | 53 passed |
-| API integration tests (real PostgreSQL, HTTP) | 82 passed (6 suites) |
+| API unit tests | 60 passed (3 suites) |
+| API integration tests (real PostgreSQL, HTTP) | 97 passed (7 suites) |
 | End-to-end journey (import → consent → send → guest RSVP → reminder → dashboard → catering → check-in → opt-out) | 12 passed |
-| Web component/unit tests | 30 passed |
+| Web component/unit tests | 33 passed (4 files) |
 | HTTP smoke test (Next server → proxy → API → DB) | 10 checks passed |
-| ESLint, TypeScript (strict), Prettier | clean |
-| Production builds (API, Next.js, standalone server) | succeed |
-| `npm audit --omit=dev` | 2 remaining findings (PostCSS via Next 15, build-time only; documented risk acceptance) |
+| ESLint, TypeScript (strict) | clean |
+| Production builds (API, Next.js, standalone server) and Docker images | succeed |
+| `npm audit --omit=dev --audit-level=high` | passes |
 
-**Not verified here:** real-browser behaviour, camera QR scanning, automated accessibility audit, Docker image builds, the GitHub Actions run, load testing, legal/DPDP review. Details in [PROGRESS.md](PROGRESS.md).
+**Not verified here:** real-browser behaviour, camera QR scanning, automated accessibility audit, running the stack with Docker Compose, load testing, legal/DPDP review. Details in [PROGRESS.md](PROGRESS.md).
 
 ## Messaging safety in one paragraph
 

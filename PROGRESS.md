@@ -25,12 +25,14 @@ Last verified: full test, lint, typecheck and build pass on the final code (numb
 
 ## Verification results
 
+Test counts are from GitHub Actions CI run [50659191898](../../actions/runs/50659191898) on `57b94fe`; the audit fixes added tests after the sandbox build.
+
 | Check | Result |
 |---|---|
-| API unit | 53 passed |
-| API integration (PostgreSQL) | 82 passed in 6 suites: foundation, core, messaging, ops, compliance, openapi |
+| API unit | 60 passed in 3 suites |
+| API integration (PostgreSQL) | 97 passed in 7 suites: foundation, core, messaging, ops, compliance, openapi, audit-fixes |
 | End-to-end journey | 12 passed |
-| Web (Vitest/Testing Library) | 30 passed |
+| Web (Vitest/Testing Library) | 33 passed in 4 files |
 | HTTP smoke (Next production server → proxy → API → DB) | 10 checks passed; also run against the standalone server layout used by the Dockerfile |
 | `eslint`, `tsc --noEmit` (strict), `prettier --check` | clean (both apps) |
 | `next build`, API `tsc` build | succeed |
