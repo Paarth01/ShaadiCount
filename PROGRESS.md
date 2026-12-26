@@ -1,6 +1,6 @@
 # Progress tracker
 
-Last verified: full test, lint, typecheck and build pass on the final code (numbers below). Legend: ✅ done and tested · 🟡 done with a stated limitation · ❌ not done.
+Last verified: GitHub Actions CI on `main` (run [50659191898](../../actions/runs/50659191898), `57b94fe`) passes the tests, lint, typecheck, secret scan, npm audit, production build, smoke test and Docker image builds (numbers below). Legend: ✅ done and tested · 🟡 done with a stated limitation · ❌ not done.
 
 ## Requirements
 
@@ -19,7 +19,7 @@ Last verified: full test, lint, typecheck and build pass on the final code (numb
 | 6a | Migrations, validation, tenant isolation, authorisation, audit logging, security protections | ✅ | Composite FKs, role matrix, append-only audit, headers, CSRF, rate limits, body caps |
 | 6b | API documentation | ✅ | `api/openapi.yaml` (80 operations) served at `/docs`; drift test |
 | 7 | Unit, integration, e2e tests; run and fix; verify production build | ✅ | See results |
-| 8 | Docker/local config, env example, seed, setup instructions | 🟡 | Written; **Docker images and compose not built/run** (no Docker in the sandbox). Seed and local run verified |
+| 8 | Docker/local config, env example, seed, setup instructions | 🟡 | Written; Docker images build in CI; **the Compose stack has not been run**. Seed and local run verified |
 | 9 | Update documentation; progress file | ✅ | This file; traceability maps every acceptance-matrix ID to tests |
 | 10 | Keep going until the MVP works | ✅ | Full journey runs end to end over HTTP |
 
@@ -37,7 +37,7 @@ Test counts are from GitHub Actions CI run [50659191898](../../actions/runs/5065
 | `eslint`, `tsc --noEmit` (strict), `prettier --check` | clean (both apps) |
 | `next build`, API `tsc` build | succeed |
 | Migrations | apply to an empty DB on every test run; idempotent; edit-after-apply rejected; failing migration rolls back atomically |
-| `npm audit --omit=dev` | 8 → 2 findings after upgrades/overrides: PostCSS (via Next 15, build-time, needs Next 16). Accepted and documented |
+| `npm audit --omit=dev` | 0 vulnerabilities in CI; the 2 PostCSS findings from the sandbox build were resolved by audit fix D1 (`postcss ^8.5.32` + override) |
 | Secret scan | clean |
 
 ## Incomplete or not verified (be aware before relying on this)
@@ -48,7 +48,7 @@ Test counts are from GitHub Actions CI run [50659191898](../../actions/runs/5065
 - ❌ PostgreSQL row-level security (isolation is enforced in code + composite FKs, both tested).
 - 🟡 In-memory rate limiter (single API instance).
 - 🟡 CSP allows inline scripts (strict nonce mode unverified without a browser).
-- ❓ Not run: real-browser E2E, automated accessibility scan, camera QR scanning, load tests, Docker builds, GitHub Actions, penetration test, legal/DPDP review, native proofreading of Hindi text.
+- ❓ Not run: real-browser E2E, automated accessibility scan, camera QR scanning, load tests, the Docker Compose stack, penetration test, legal/DPDP review, native proofreading of Hindi text.
 - 🟡 Message cost figures are placeholders, not provider pricing.
 
 ## Assumptions made
