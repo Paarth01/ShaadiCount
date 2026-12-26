@@ -31,7 +31,7 @@
 | IMPL-01 | `RSVP_TOKEN_SECRET` loss or rotation invalidates all links and QR codes | Documented rotation procedure; links re-issuable from the app |
 | IMPL-02 | In-memory rate limiter is per instance | Single-instance guidance; shared store before scale-out |
 | IMPL-03 | No email verification / password reset | Accepted for pilot; build with an email provider |
-| IMPL-04 | No real browser E2E, no automated a11y scan, Docker/CI not executed in the build sandbox | Run the CI workflow and add Playwright + axe before launch |
-| IMPL-05 | PostCSS advisories via Next 15 (build-time only) | Accepted; upgrade to Next 16 and re-test |
+| IMPL-04 | No real browser E2E, no automated a11y scan, Docker Compose stack never run | GitHub Actions CI now runs the tests, smoke test and Docker image builds; add Playwright + axe before launch |
+| IMPL-05 | PostCSS advisories via Next 15 (build-time only) | Resolved by audit fix D1: `postcss ^8.5.32` direct dependency + override; `npm audit --omit=dev` reports 0 vulnerabilities. Re-check when upgrading Next |
 | IMPL-06 | zod 4 changed `.default()`/`.partial()` semantics | Update schemas are default-free by construction and covered by PATCH regression tests |
 | IMPL-07 | Placeholder message costs and unverified Hindi copy | Replace before live messaging |
